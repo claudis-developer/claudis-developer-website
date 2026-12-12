@@ -4,7 +4,7 @@ A basic React website built with Vite.
 
 ## Getting started
 
-Install Node.js 20.19+ or 22.12+, then run:
+Install Node.js 20.19+ within the 20.x release line, or Node.js 22.12+, then run:
 
 ```sh
 npm install
