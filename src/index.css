@@ -1,0 +1,26 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #252525;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header,
+main,
+footer {
+  padding: 1rem 2rem;
+}
+
+main {
+  flex: 1;
+}
