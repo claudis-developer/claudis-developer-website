@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F4EFE6"/>
   <path d="M75 503C330 497 730 510 1125 500" fill="none" stroke="#181715" stroke-width="3"/>
-  <circle cx="925" cy="301" r="151" fill="#C83228"/>
-  <circle cx="925" cy="301" r="138" fill="none" stroke="#FAF7F2" stroke-opacity=".5" stroke-width="3"/>
-  <text x="925" y="350" text-anchor="middle" fill="#FAF7F2" font-family="serif" font-size="190" font-weight="bold">栗</text>
+  <image href="logo.png" x="774" y="150" width="302" height="302"/>
   <text x="78" y="145" fill="#264653" font-family="monospace" font-size="22" letter-spacing="3">DUISBURG · INDIE SOFTWARE STUDIO</text>
   <text x="75" y="270" fill="#181715" font-family="Georgia, serif" font-size="68" font-weight="bold">Claudi's</text>
   <text x="75" y="355" fill="#181715" font-family="Georgia, serif" font-size="68" font-weight="bold">Developer</text>

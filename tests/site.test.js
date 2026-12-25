@@ -24,8 +24,17 @@ test('production pages contain localized content and valid structured data', asy
   ]) {
     const html = await readFile(file, 'utf8')
     for (const link of html.match(/<a\b[^>]*>/g) || []) {
-      assert.match(link, /\btarget="_blank"/)
-      assert.match(link, /\brel="noopener noreferrer"/)
+      const fragment = link.match(/\bhref="#([^"]+)"/)
+      if (fragment) {
+        assert.doesNotMatch(link, /\btarget=/)
+        assert.match(html, new RegExp(`\\bid="${fragment[1]}"`))
+      } else {
+        assert.match(link, /\btarget="_blank"/)
+        assert.match(link, /\brel="noopener noreferrer"/)
+      }
+    }
+    if (file === 'dist/index.html' || file === 'dist/en/index.html') {
+      for (const fragment of ['top', 'apps', 'about']) assert.match(html, new RegExp(`\\bhref="#${fragment}"`))
     }
     assert.match(html, new RegExp(`<html lang="${language}">`))
     assert.match(html, new RegExp(`<h1[^>]*>${headline.replaceAll('.', '\\.')}</h1>`))
@@ -33,10 +42,64 @@ test('production pages contain localized content and valid structured data', asy
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
     assert.equal(data['@context'], 'https://schema.org')
     assert.equal(data['@graph'].filter(item => item['@type'] === 'SoftwareApplication').length, 2)
+    assert.match(html, /<link rel="icon" type="image\/png" sizes="256x256" href="\/favicon\.png"/)
+    assert.match(html, /<link rel="icon" type="image\/x-icon" href="\/favicon\.ico"/)
+    assert.match(html, /<img class="brand-logo" src="\/logo\.png"/)
+    assert.match(html, /<img class="brand-logo footer-logo" src="\/logo\.png"/)
     if (file === 'dist/index.html' || file === 'dist/en/index.html') {
       assert.match(html, /<img[^>]*src="\/logo\.png"/)
     }
     if (file.includes('datenschutz')) assert.match(html, /name="robots" content="noindex,follow"/)
+  }
+})
+
+test('production logo and favicon assets are available', async () => {
+  for (const asset of ['logo.png', 'favicon.png', 'favicon.ico', 'social-card.png']) {
+    assert.ok((await readFile(`dist/${asset}`)).length > 0)
+  }
+  assert.match(await readFile('dist/social-card.svg', 'utf8'), /<image href="logo\.png"/)
+})
+
+test('imprint pages use the structured legal layout', async () => {
+  for (const [file, heading] of [
+    ['dist/impressum/index.html', 'Impressum'],
+    ['dist/en/impressum/index.html', 'Imprint'],
+  ]) {
+    const html = await readFile(file, 'utf8')
+    assert.match(html, /<section class="page-width legal-page">/)
+    assert.match(html, /<div class="legal-layout">/)
+    assert.match(html, /<aside class="legal-aside">/)
+    assert.match(html, new RegExp(`<h1[^>]*>${heading}</h1>`))
+    assert.match(html, /Graudenzer Ring 25a/)
+  }
+})
+
+test('privacy pages use the privacy layout and contain the policy sections', async () => {
+  for (const [file, heading] of [
+    ['dist/datenschutz/index.html', 'Datenschutz'],
+    ['dist/en/datenschutz/index.html', 'Privacy'],
+  ]) {
+    const html = await readFile(file, 'utf8')
+    assert.match(html, /<section class="page-width legal-page privacy-page">/)
+    assert.match(html, /<div class="privacy-layout">/)
+    assert.match(html, /<aside class="privacy-toc">/)
+    assert.match(html, /KEINE TRACKING-COOKIES|NO TRACKING COOKIES/)
+    assert.match(html, new RegExp(`<h1[^>]*>${heading}</h1>`))
+    for (const id of ['p1', 'p2', 'p3', 'p4', 'p5']) assert.match(html, new RegExp(`id="${id}"`))
+  }
+})
+
+test('home and legal content include reveal markers', async () => {
+  for (const file of [
+    'dist/index.html',
+    'dist/en/index.html',
+    'dist/impressum/index.html',
+    'dist/en/impressum/index.html',
+    'dist/datenschutz/index.html',
+    'dist/en/datenschutz/index.html',
+  ]) {
+    const html = await readFile(file, 'utf8')
+    assert.match(html, /class="[^"]*\breveal\b[^"]*"/)
   }
 })
 

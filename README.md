@@ -16,7 +16,7 @@ Run `npm test` to build and check the prerendered pages and search metadata.
 
 The production build prerenders German and English pages at `/` and `/en/`, with legal pages at `/impressum/` and `/datenschutz/` (and their `/en/` counterparts). Deploy the complete `dist` directory with directory-index support. All links, including language and navigation links, open in a new tab.
 
-The original logo is kept in `src/assets/claudis-developer-logo-original.png`. Web-sized versions in `public/logo.png` and `public/favicon.png` are used on the site.
+The logo sources are `src/assets/claudis-developer-logo-detailed.png` and `src/assets/claudis-developer-logo-minimized.png`. The detailed version is used in `public/logo.png` and the social preview; the minimized version is used in `public/favicon.png` and `public/favicon.ico`.
 The app logos and screenshots in `public/apps/` are sourced from the DILI and Claudi's Recipes websites.
 
 ## Before publishing
