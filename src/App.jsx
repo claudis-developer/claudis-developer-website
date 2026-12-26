@@ -154,6 +154,16 @@ function Divider({ compact = false }) {
   )
 }
 
+function PaperEdge({ bottom = false }) {
+  return (
+    <svg className={`maker-paper-edge${bottom ? ' maker-paper-edge-bottom' : ''}`} viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 17c10 1 15-2 23-1l6 2 5-3 12 1 4-2 9 3c12-2 16 1 25-1l8-4 5 3 8-1 5 4c11-2 20-1 30-3l4 2 8-3 8 2c18-1 28 2 41-1l6-3 5 2 7-1 5 4 15-2 9 2c15-3 25-1 36-2l8-3 6 2 4-1 8 3c14-1 21 1 35-1l5-3 7 2 6-1 5 3c13-1 26 1 38-2l7 2 6-2 7 3c15-2 27 1 40-1l6-3 5 2 8-1 5 3c12-1 23 2 35-1l9-3 5 2 8-1 5 4c15-3 25 0 39-2l5-2 7 2 6-1 6 3c12-1 23 1 35-1l7-3 4 2 8-1 6 3c16-2 29 1 42-1l6-2 5 1 5-2 8 4c12-2 23 1 36-1l8-3 5 2 6-1 7 3c14-2 24 1 36-1l7-3 6 2 5-1 7 3c17-2 27 1 40-1l7-2 6 2 8-3 7 3c14-2 25 1 38-1l6-2 7 2 6-1 7 3c11-2 23 0 37-1l8-3 5 2 6-1 7 3c14-2 25 1 39-1l7-2 6 2 5-1 6 2 17-1 6 2 7-1 6 3 8-2 9 2 8-1 6 1 4-2 7 2L1200 16V32H0Z" fill="#f4efe6" />
+      <path d="M25 19l11-2m61 1 14 2m99-3 13-1m87 3 12-1m113 0 16 2m84-3 12-1m109 3 14-1m79 0 15 2m111-3 13-1m93 3 13-1m88 0 15 2" fill="none" stroke="#b9ac94" strokeWidth=".7" opacity=".55" />
+      <path d="M57 15l-5-3m103 3-4-3m132 2-4-3m116 4-5-3m123 3-4-4m136 3-5-3m115 4-4-3m118 3-4-3m127 3-5-3m109 3-4-3" fill="none" stroke="#eee5d6" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 function SectionHeading({ index, meta, title, subtitle }) {
   return (
     <header className="section-heading reveal">
@@ -208,12 +218,24 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const paper = document.querySelector('.maker-section')
     document.documentElement.classList.add('js-reveal')
 
     if (reducedMotion || !('IntersectionObserver' in window)) {
       document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'))
-      return
+      paper?.classList.add('paper-open')
+      return () => document.documentElement.classList.remove('js-reveal')
     }
+
+    const paperObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('paper-open')
+          paperObserver.unobserve(entry.target)
+        }
+      })
+    }, { rootMargin: '0px 0px -5% 0px' })
+    if (paper) paperObserver.observe(paper)
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -229,6 +251,7 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
 
     return () => {
       observer.disconnect()
+      paperObserver.disconnect()
       document.documentElement.classList.remove('js-reveal')
     }
   }, [language, page])
@@ -280,7 +303,16 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
           </section>
 
           <section className="page-width maker-section" id="about">
-            <SectionHeading index={text.makerIndex} meta={text.makerMeta} title={text.makerTitle} subtitle={text.makerSubtitle} />
+            <PaperEdge />
+            <header className="maker-heading reveal">
+              <div>
+                <p className="maker-index">{text.makerIndex}</p>
+                <h2>{text.makerTitle}</h2>
+                <p className="maker-subtitle">{text.makerSubtitle}</p>
+              </div>
+              <div className="maker-mark" aria-hidden="true"><span>栗</span><small>DUISBURG<br />INDIE STUDIO</small></div>
+            </header>
+            <div className="maker-brush" aria-hidden="true"><svg viewBox="0 0 1000 18" preserveAspectRatio="none"><path d="M0 9C105 3 227 4 344 7s254 0 357 1 199-1 299 1c-126 2-219 2-321 2s-222 1-329 0S99 14 0 9Z" fill="currentColor" /><path d="M18 14c146-2 247-1 387-2" stroke="currentColor" strokeWidth="1" opacity=".45" /></svg></div>
             <div className="bento-grid">
               <article className="bento-card architecture reveal">
                 <header><span>{text.archLabel}</span><h3>{text.archTitle}</h3></header>
@@ -313,6 +345,7 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
                 </div>
               </article>
             </div>
+            <PaperEdge bottom />
           </section>
         </> : page === 'impressum' ? (
           <section className="page-width legal-page">

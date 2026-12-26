@@ -142,6 +142,50 @@ h1 { max-width: 720px; margin: 0; font-family: "Shippori Mincho", serif; font-si
 .offline-grid h4 { margin: 0; font-size: 14px; }
 .offline-grid p { font-size: 14px; line-height: 22px; }
 
+.maker-section {
+  position: relative;
+  margin-block: 48px 80px;
+  padding: 56px;
+  color: #181715;
+  background-color: #f4efe6;
+  background-image: url("./assets/washi-fibers.svg");
+  background-size: 320px 320px;
+  box-shadow: 8px 8px 0 #2a3033;
+  transform-origin: center top;
+  transition: transform 700ms cubic-bezier(.2, 0, 0, 1), opacity 700ms cubic-bezier(.2, 0, 0, 1);
+}
+.js-reveal .maker-section:not(.paper-open) { opacity: .9; transform: scale(.97, .94); }
+.maker-paper-edge { position: absolute; inset: -31px 0 auto; width: 100%; height: 32px; }
+.maker-paper-edge-bottom { inset: auto 0 -31px; transform: rotate(180deg); }
+.maker-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.maker-index { margin: 0 0 12px; color: #264653; font: 500 12px/16px "JetBrains Mono", monospace; letter-spacing: .6px; }
+.maker-heading h2 { margin: 0; font: 700 36px/44px "Shippori Mincho", serif; letter-spacing: -.25px; }
+.maker-subtitle { margin: 12px 0 0; color: #5c5852; font-size: 16px; line-height: 26px; }
+.maker-mark { display: flex; align-items: center; gap: 12px; flex: none; }
+.maker-mark span { display: grid; place-items: center; width: 48px; height: 48px; background: #c83228; color: #fff; font: 700 28px/1 "Shippori Mincho", serif; transform: rotate(-4deg); }
+.maker-mark small { color: #5c5852; font: 500 10px/16px "JetBrains Mono", monospace; letter-spacing: .6px; }
+.maker-brush { margin: 24px 0 32px; color: #c83228; }
+.maker-brush svg { display: block; width: 100%; height: 18px; }
+.maker-section .bento-card { min-width: 0; border: 1px solid #d5ccb9; border-radius: 4px; background: #faf7f2; color: #181715; }
+.maker-section .bento-card h3 { overflow-wrap: anywhere; }
+.maker-section .bento-card header > span { color: #264653; }
+.maker-section .bento-card p { color: #5c5852; }
+.maker-section .architecture {
+  background-color: #faf7f2;
+  background-image: linear-gradient(rgb(38 70 83 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(38 70 83 / 5%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.maker-section .origin { background-color: #eae3d5; }
+.maker-section .origin header > span { color: #a32d22; }
+.maker-section .origin p { color: #403c36; }
+.maker-section .bento-stats, .maker-section .offline-grid > div { border-color: #d5ccb9; }
+.maker-section .bento-stats small, .maker-section .stack small { color: #5c5852; }
+.maker-section .bento-stats .green { color: #264653; }
+.maker-section .stack p span, .maker-section .stack p b { border-color: #d5ccb9; background: #f4efe6; color: #403c36; }
+.maker-section .stack p b { color: #264653; font-weight: 500; }
+.maker-section .offline { background-color: #eae3d5; }
+.maker-section .offline-grid .material-symbols-outlined { color: #c83228; }
+
 .site-footer { padding-block: 24px 48px; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; }
 .footer-brand { display: flex; align-items: center; gap: 12px; }
@@ -253,6 +297,8 @@ h1 { max-width: 720px; margin: 0; font-family: "Shippori Mincho", serif; font-si
   .app-card-header { align-items: flex-start; }
   .live-status { max-width: 160px; }
   .app-links { flex-direction: column; align-items: flex-start; }
+  .maker-section { padding: 40px; }
+  .maker-section .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
@@ -271,7 +317,13 @@ h1 { max-width: 720px; margin: 0; font-family: "Shippori Mincho", serif; font-si
   .hero-actions { flex-wrap: wrap; }
   .section-heading-meta span { display: none; }
   .section-heading-copy { justify-content: flex-start; }
-  .apps-section, .maker-section { padding-block: 40px 48px; }
+  .apps-section { padding-block: 40px 48px; }
+  .maker-section { margin-block: 40px 64px; padding: 32px 20px; box-shadow: 5px 5px 0 #2a3033; }
+  .maker-heading { align-items: flex-start; }
+  .maker-heading h2 { font-size: 28px; line-height: 34px; }
+  .maker-mark small { display: none; }
+  .maker-mark span { width: 36px; height: 36px; font-size: 22px; }
+  .maker-section .bento-grid { grid-template-columns: 1fr; }
   .apps-grid { grid-template-columns: 1fr; }
   .app-card { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 20px; }
   .app-card:nth-child(odd) .app-details, .app-card:nth-child(odd) .app-preview { grid-column: auto; grid-row: auto; }
@@ -316,6 +368,7 @@ h1 { max-width: 720px; margin: 0; font-family: "Shippori Mincho", serif; font-si
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .js-reveal .maker-section:not(.paper-open) { opacity: 1; transform: none; }
   .js-reveal .apps-grid .app-card:not(.is-visible) { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
