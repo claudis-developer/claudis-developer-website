@@ -103,6 +103,19 @@ test('home and legal content include reveal markers', async () => {
   }
 })
 
+test('maker section describes the real studio origin and family in both languages', async () => {
+  for (const [file, phrases] of [
+    ['dist/index.html', ['meine Frau Claudia', 'Taro', 'klassische Schönheit und moderner Komfort', 'Zeit mit meiner Familie']],
+    ['dist/en/index.html', ['for my wife, Claudia', 'Taro', 'classical beauty and modern convenience', 'Time with my family']],
+  ]) {
+    const html = await readFile(file, 'utf8')
+    const section = html.match(/<section\b[^>]*id="about"[^>]*>[\s\S]*?<\/section>/)
+    assert.ok(section, `Missing maker section in ${file}`)
+    for (const phrase of phrases) assert.ok(section[0].includes(phrase), `Missing "${phrase}" in ${file}`)
+    assert.doesNotMatch(section[0], /black shepherd dog|schwarzen Schäferhündin Claudi|Woodcarving|Holzschnitzerei/)
+  }
+})
+
 test('app cards show the official logos and screenshots without technology badges', async () => {
   for (const [file, descriptions] of [
     ['dist/index.html', ['DILI-App mit der Übersicht der Sammlungen', "Claudi&#x27;s Recipes App mit der Rezeptübersicht"]],

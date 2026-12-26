@@ -23,12 +23,12 @@ const copy = {
     base: 'BASE', model: 'MODEL', modelValue: '100% Independent',
     originLabel: 'WASHI NOTE // ORIGIN',
     originTitle: 'The Story Behind the Name & Logo',
-    originBody: 'The studio is named after Claudi, my black shepherd dog. Her loyal, watchful spirit anchors the crest—traditional sumi-e ink on the left, live circuit traces on the right.',
+    originBody: "I started with Claudi's Recipes: I built a recipe app for my wife, Claudia, because she had a specific need and couldn't find a suitable solution on the market. The logo features Taro, our male Malinois mix. Traditional sumi-e ink and circuit traces bring together what I value: classical beauty and modern convenience.",
     stackLabel: 'STACK // TOOLBOX', stackTitle: 'Tech Toolbox',
     offlineLabel: 'OFFLINE MODE // BALANCE', offlineTitle: 'When the Laptop Closes',
-    dogTitle: 'Outdoors & Dog', dogBody: 'Long forest trails along the Lower Rhine with Claudi.',
+    dogTitle: 'Outdoors & Dog', dogBody: 'Long forest trails along the Lower Rhine with Taro.',
     sportTitle: 'Endurance Sports', sportBody: 'Clearing the head on long runs and cycling routes.',
-    craftTitle: 'Woodcarving & Craft', craftBody: 'Tactile handwork with chisels, grain, and patience.',
+    craftTitle: 'Family', craftBody: 'Time with my family is an important counterbalance to work and everyday life.',
     imprint: 'Imprint', privacy: 'Privacy', back: 'Back to home',
     backOverview: 'Back to portfolio',
     legalEyebrow: '00 // LEGAL · IMPRESSUM',
@@ -86,12 +86,12 @@ const copy = {
     base: 'STANDORT', model: 'MODELL', modelValue: '100% Unabhängig',
     originLabel: 'WASHI-NOTIZ // URSPRUNG',
     originTitle: 'Die Geschichte hinter Name & Logo',
-    originBody: 'Das Studio trägt den Namen meiner schwarzen Schäferhündin Claudi. Sie verbindet beide Welten im Wappen: traditionelle Sumi-e-Tusche links, präzise Leiterbahnen rechts.',
+    originBody: 'Los ging es mit Claudis Recipes: Für meine Frau Claudia entwickelte ich eine Rezept-App, weil ihr ein konkretes Bedürfnis fehlte und es dafür keine passende Lösung auf dem Markt gab. Der Hundekopf im Logo zeigt Taro, unseren Rüden und Malinois-Mix. Traditionelle Sumi-e-Tusche und Leiterbahnen verbinden, was mich reizt: klassische Schönheit und moderner Komfort.',
     stackLabel: 'STACK // WERKZEUGKASTEN', stackTitle: 'Tech-Werkzeugkasten',
     offlineLabel: 'OFFLINE-MODUS // BALANCE', offlineTitle: 'Wenn der Laptop zuklappt',
-    dogTitle: 'Natur & Hund', dogBody: 'Lange Wald- und Trail-Runden am Niederrhein gemeinsam mit Claudi.',
+    dogTitle: 'Natur & Hund', dogBody: 'Lange Wald- und Trail-Runden am Niederrhein gemeinsam mit Taro.',
     sportTitle: 'Ausdauersport', sportBody: 'Kopf freibekommen beim Laufen und auf langen Radtouren.',
-    craftTitle: 'Holzschnitzerei', craftBody: 'Ruhige Handarbeit mit Schnitzmesser, Maserung und Geduld.',
+    craftTitle: 'Familie', craftBody: 'Zeit mit meiner Familie ist ein wichtiger Ausgleich zu Arbeit und Alltag.',
     imprint: 'Impressum', privacy: 'Datenschutz', back: 'Zurück zur Startseite',
     backOverview: 'Zurück zur Übersicht',
     legalEyebrow: '00 // RECHTLICHES · LEGAL NOTICE',
@@ -309,7 +309,7 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
                 <div className="offline-grid">
                   <div><Icon>pets</Icon><h4>{text.dogTitle}</h4><p>{text.dogBody}</p></div>
                   <div><Icon>directions_run</Icon><h4>{text.sportTitle}</h4><p>{text.sportBody}</p></div>
-                  <div><Icon>carpenter</Icon><h4>{text.craftTitle}</h4><p>{text.craftBody}</p></div>
+                  <div><Icon>family_restroom</Icon><h4>{text.craftTitle}</h4><p>{text.craftBody}</p></div>
                 </div>
               </article>
             </div>
