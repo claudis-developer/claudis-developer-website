@@ -119,6 +119,19 @@ test('maker section describes the real studio origin and family in both language
   }
 })
 
+test('architecture section describes verified app features in both languages', async () => {
+  for (const [file, phrases] of [
+    ['dist/index.html', ['gewichteten Kriterien', 'Barcode-Scan', 'Wochenplanung', 'Einkaufslisten', 'Cloud-Synchronisation']],
+    ['dist/en/index.html', ['weighted criteria', 'barcode scanning', 'meal planning', 'shopping lists', 'cloud sync']],
+  ]) {
+    const html = await readFile(file, 'utf8')
+    const section = html.match(/<article class="bento-card architecture reveal">[\s\S]*?<\/article>/)
+    assert.ok(section, `Missing architecture section in ${file}`)
+    for (const phrase of phrases) assert.ok(section[0].includes(phrase), `Missing "${phrase}" in ${file}`)
+    assert.doesNotMatch(section[0], /offline.first/i)
+  }
+})
+
 test('app cards show the official logos and screenshots without technology badges', async () => {
   for (const [file, descriptions] of [
     ['dist/index.html', ['DILI-App mit der Übersicht der Sammlungen', "Claudi&#x27;s Recipes App mit der Rezeptübersicht"]],

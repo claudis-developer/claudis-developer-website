@@ -18,7 +18,9 @@ const copy = {
     makerSubtitle: 'The person, ideas, and craft behind the apps.',
     archLabel: 'ARCHITECTURE // CRAFT',
     archTitle: 'Enterprise Architecture meets Indie Spirit',
-    archBody: 'By day, I design resilient enterprise software architectures. By night, I channel that exact discipline into small, self-funded mobile apps—clean data models, offline-first sync, and interfaces stripped of bloat.',
+    archBody: 'By day, I design enterprise software architectures. By night, I bring the same care to independent apps: thoughtful data models, clear interfaces, and features built around everyday needs.',
+    archDili: 'DILI makes personal decisions easier to remember with customizable rating templates, weighted criteria, collections, and barcode scanning.',
+    archRecipes: "Claudi's Recipes brings recipes together across web and mobile, with search, meal planning, shopping lists, and cloud sync across devices.",
     role: 'ROLE', roleValue: 'Solutions Architect',
     base: 'BASE', model: 'MODEL', modelValue: '100% Independent',
     originLabel: 'WASHI NOTE // ORIGIN',
@@ -81,7 +83,9 @@ const copy = {
     makerSubtitle: 'Der Mensch, die Ideen und das Handwerk hinter den Apps.',
     archLabel: 'ARCHITEKTUR // HANDWERK',
     archTitle: 'Enterprise-Architektur trifft Indie-Spirit',
-    archBody: 'Tagsüber entwerfe ich skalierbare Enterprise-Systeme. Abends fließt genau diese Sorgfalt in eigene Indie-Apps – saubere Datenmodelle, Offline-First-Sync und klare Oberflächen.',
+    archBody: 'Tagsüber entwerfe ich Enterprise-Softwarearchitekturen. Abends fließt dieselbe Sorgfalt in unabhängige Apps: durchdachte Datenmodelle, klare Oberflächen und Funktionen für echte Bedürfnisse im Alltag.',
+    archDili: 'DILI macht persönliche Entscheidungen wieder auffindbar – mit eigenen Bewertungsvorlagen, gewichteten Kriterien, Sammlungen und Barcode-Scan.',
+    archRecipes: "Claudi's Recipes vereint Rezepte auf Web und Smartphone – mit Suche, Wochenplanung, Einkaufslisten und Cloud-Synchronisation zwischen Geräten.",
     role: 'ROLLE', roleValue: 'Solutions Architect',
     base: 'STANDORT', model: 'MODELL', modelValue: '100% Unabhängig',
     originLabel: 'WASHI-NOTIZ // URSPRUNG',
@@ -317,6 +321,8 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
               <article className="bento-card architecture reveal">
                 <header><span>{text.archLabel}</span><h3>{text.archTitle}</h3></header>
                 <p>{text.archBody}</p>
+                <p>{text.archDili}</p>
+                <p>{text.archRecipes}</p>
                 <div className="bento-stats">
                   <div><small>{text.role}</small><strong>{text.roleValue}</strong></div>
                   <div><small>{text.base}</small><strong>Duisburg, DE</strong></div>
