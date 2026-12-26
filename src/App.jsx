@@ -136,7 +136,7 @@ const copy = {
 
 const apps = [
   { id: 'dili', title: 'DILI – Did I Like It?', description: 'diliDesc', logo: '/apps/dili-logo.svg', screenshot: '/apps/dili-screenshot.png', alt: 'diliScreenshot', platform: 'iOS & ANDROID', store: 'https://apps.apple.com/us/app/dili-did-i-like-it/id6836018867', play: 'https://play.google.com/store/apps/details?id=com.dili.app', website: 'https://dili.info/' },
-  { id: 'recipes', title: "Claudi's Recipes", description: 'recipesDesc', logo: '/apps/recipes-logo.svg', screenshot: '/apps/recipes-screenshot.png', alt: 'recipesScreenshot', platform: 'WEB, iOS & ANDROID', store: 'https://apps.apple.com/app/id6752824595', play: 'https://play.google.com/store/apps/details?id=com.claudisrecipes.app', website: 'https://claudisrecipes.com/', webApp: 'https://app.claudisrecipes.com/' },
+  { id: 'recipes', title: "Claudi's Recipes", description: 'recipesDesc', logo: '/apps/recipes-logo.svg', screenshot: '/apps/recipes-screenshot.png', alt: 'recipesScreenshot', platform: 'WEB, iOS & ANDROID', store: 'https://apps.apple.com/app/id6752824595', play: 'https://play.google.com/store/apps/details?id=com.claudisrecipes.app', website: 'https://claudisrecipes.com/', hasWebApp: true },
 ]
 
 function Icon({ children }) {
@@ -183,7 +183,7 @@ function StoreLinks({ app, text }) {
     <div className="app-links">
       <a className="app-domain" href={app.website} target="_blank" rel="noopener noreferrer">{new URL(app.website).hostname.replace(/^www\./, '')} ↗</a>
       <div className="store-buttons">
-        {app.webApp && <a href={app.webApp} target="_blank" rel="noopener noreferrer" className="store-button"><Icon>language</Icon> Web</a>}
+        {app.hasWebApp && <a href={app.website} target="_blank" rel="noopener noreferrer" className="store-button"><Icon>language</Icon> Web</a>}
         {app.store && <a href={app.store} target="_blank" rel="noopener noreferrer" className="store-button" aria-label={`${app.title} – App Store`}><Icon>phone_iphone</Icon> App Store</a>}
         {app.play && <a href={app.play} target="_blank" rel="noopener noreferrer" className="store-button" aria-label={`${app.title} – Google Play`}><Icon>android</Icon> Google Play</a>}
       </div>

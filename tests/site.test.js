@@ -149,3 +149,21 @@ test('app cards show the official logos and screenshots without technology badge
     assert.doesNotMatch(section[0], /FLUTTER|FIREBASE|CAPACITOR|REACT/i)
   }
 })
+
+test('app card links point to their website or respective store', async () => {
+  for (const file of ['dist/index.html', 'dist/en/index.html']) {
+    const html = await readFile(file, 'utf8')
+    const cards = [...html.matchAll(/<article class="app-card reveal">[\s\S]*?<\/article>/g)]
+    assert.equal(cards.length, 2)
+    for (const [index, [website, store, play]] of [
+      ['https://dili.info/', 'https://apps.apple.com/us/app/dili-did-i-like-it/id6836018867', 'https://play.google.com/store/apps/details?id=com.dili.app'],
+      ['https://claudisrecipes.com/', 'https://apps.apple.com/app/id6752824595', 'https://play.google.com/store/apps/details?id=com.claudisrecipes.app'],
+    ].entries()) {
+      const links = [...cards[index][0].matchAll(/<a\b([^>]*)>/g)].map(match => match[1])
+      assert.equal(links.length, index === 0 ? 3 : 4)
+      assert.match(links[0], new RegExp(`class="app-domain" href="${website}"`))
+      const targets = links.slice(1).map(link => link.match(/href="([^"]+)"/)[1])
+      assert.deepEqual(targets, index === 0 ? [store, play] : [website, store, play])
+    }
+  }
+})

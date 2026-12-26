@@ -90,7 +90,7 @@ h1 { max-width: 720px; margin: 0; font-family: "Shippori Mincho", serif; font-si
 .section-divider svg { width: 100%; height: 16px; display: block; }
 
 .apps-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 6px; margin: -6px; overflow-x: clip; }
-.app-card { min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); transition: border-color 120ms ease-out, box-shadow 120ms ease-out, transform 120ms ease-out; }
+.app-card { position: relative; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; transition: border-color 120ms ease-out, box-shadow 120ms ease-out, transform 120ms ease-out; }
 .app-card:hover { border-color: var(--cyan); box-shadow: 4px 4px 0 var(--cyan); transform: translate(-2px, -2px); }
 .app-details { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .app-card:nth-child(odd) .app-details { grid-column: 2; grid-row: 1; }
@@ -106,9 +106,11 @@ h1 { max-width: 720px; margin: 0; font-family: "Shippori Mincho", serif; font-si
 .app-description { flex: 1; margin: 0; color: var(--muted); font-size: 16px; line-height: 26px; }
 .app-links { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
 .app-domain { color: var(--cyan); white-space: nowrap; }
+.app-domain::after { content: ""; position: absolute; inset: -1px; border-radius: 8px; }
+.app-domain:focus-visible::after { outline: 2px solid var(--cyan); outline-offset: 4px; }
 .app-domain:hover { text-decoration: underline; text-underline-offset: 4px; }
 .store-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
-.store-button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--elevated); font-size: 10px; transition: border-color 120ms ease-out, color 120ms ease-out; }
+.store-button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--elevated); font-size: 10px; transition: border-color 120ms ease-out, color 120ms ease-out; }
 .store-button:hover { border-color: var(--cyan); color: var(--cyan); }
 .store-button .material-symbols-outlined { font-size: 16px; }
 
