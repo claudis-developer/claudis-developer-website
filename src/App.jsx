@@ -25,7 +25,7 @@ const copy = {
     base: 'BASE', model: 'MODEL', modelValue: '100% Independent',
     originLabel: 'WASHI NOTE // ORIGIN',
     originTitle: 'The Story Behind the Name & Logo',
-    originBody: "I started with Claudi's Recipes: I built a recipe app for my wife, Claudia, because she had a specific need and couldn't find a suitable solution on the market. The logo features Taro, our male Malinois mix. Traditional sumi-e ink and circuit traces bring together what I value: classical beauty and modern convenience.",
+    originBody: "It started with Claudi's Recipes: I built a recipe app for my wife, Claudia, because we couldn't find one that suited her needs. Our dog Taro features in the logo, which brings together classical beauty and modern convenience.",
     stackLabel: 'STACK // TOOLBOX', stackTitle: 'Tech Toolbox',
     offlineLabel: 'OFFLINE MODE // BALANCE', offlineTitle: 'When the Laptop Closes',
     dogTitle: 'Outdoors & Dog', dogBody: 'Long forest trails along the Lower Rhine with Taro.',
@@ -46,18 +46,21 @@ const copy = {
     contactChannel: 'CONTACT CHANNEL', directContact: 'Direct Contact', location: 'LOCATION',
     privacyTitle: 'Privacy Policy →',
     privacyDescription: 'Details on data processing on this website and across our mobile apps.',
-    privacyPlaceholder: 'Privacy information for this website still needs to be added before publication.',
-    privacyBadge: 'NO TRACKING COOKIES · GDPR COMPLIANT',
+    privacyBadge: 'NO TRACKING COOKIES · PRIVACY',
     privacyEyebrow: '00 // PRIVACY · DATA PROTECTION',
     privacySubtitle: 'A transparent overview of what data is processed when visiting claudisdeveloper.com—and why we intentionally avoid analytics trackers.',
     tocTitle: 'TABLE OF CONTENTS',
     privacyP1Title: 'Data Controller',
     privacyP1Body: "The controller responsible under the General Data Protection Regulation (GDPR) is Christian Smierzchalski, Claudi's Developer, Graudenzer Ring 25a, 47279 Duisburg, Germany. Privacy inquiries can be sent anytime to info@claudisdeveloper.com.",
     privacyP2Title: 'Website Hosting',
-    privacyP2P1: 'When accessing this website, the hosting provider automatically collects standard server log files (IP address, date and time of access, browser type, operating system) for technical security and reliability pursuant to Art. 6(1)(f) GDPR.',
+    privacyP2P1: 'This website is hosted using Firebase Hosting, a Google service. Requests to the website are sent to Google, including your IP address and technical request information. Google states that Firebase Hosting uses IP addresses to detect abuse and analyze usage and retains IP data for a few months. Hosting serves our interest in delivering and securing the website pursuant to Art. 6(1)(f) GDPR.',
     privacyP2P2: 'This website does not set marketing, tracking, or analytics cookies and does not load third-party ad networks.',
+    privacyFontsTitle: 'Google Fonts & Icons',
+    privacyFontsBody: 'This website loads fonts and Material Symbols icons from Google Fonts. Your browser connects to Google servers to request the stylesheets and font files, transmitting your IP address and technical request information. Google may process data outside the European Economic Area. Please consult Google’s privacy policy for further information.',
+    privacyGoogleLink: 'Google Privacy Policy',
+    privacyFirebaseLink: 'Firebase privacy information',
     privacyP3Title: 'Contact via Email',
-    privacyP3Body: 'If you contact us via email, your submitted details (email address, name, and message content) are stored solely to process your inquiry pursuant to Art. 6(1)(b) or (f) GDPR and are never shared with third parties.',
+    privacyP3Body: 'If you contact us via email, your submitted details (email address, name, and message content) are processed to handle your inquiry pursuant to Art. 6(1)(b) or (f) GDPR. Email service providers involved in delivering and processing the message may also process this information.',
     privacyP4Title: "Mobile Apps (DILI & Claudi's Recipes)",
     privacyP4Body: 'Our published apps maintain dedicated, product-specific privacy policies at dili.info and claudisrecipes.com, detailing cloud sync, authentication, and local device storage.',
     privacyP5Title: 'Your Rights under GDPR',
@@ -90,7 +93,7 @@ const copy = {
     base: 'STANDORT', model: 'MODELL', modelValue: '100% Unabhängig',
     originLabel: 'WASHI-NOTIZ // URSPRUNG',
     originTitle: 'Die Geschichte hinter Name & Logo',
-    originBody: 'Los ging es mit Claudis Recipes: Für meine Frau Claudia entwickelte ich eine Rezept-App, weil ihr ein konkretes Bedürfnis fehlte und es dafür keine passende Lösung auf dem Markt gab. Der Hundekopf im Logo zeigt Taro, unseren Rüden und Malinois-Mix. Traditionelle Sumi-e-Tusche und Leiterbahnen verbinden, was mich reizt: klassische Schönheit und moderner Komfort.',
+    originBody: 'Los ging es mit Claudis Recipes: Für meine Frau Claudia habe ich eine Rezept-App entwickelt, weil wir keine passende Lösung für ihre Bedürfnisse gefunden haben. Unser Hund Taro ziert das Logo, das klassische Schönheit und modernen Komfort verbindet.',
     stackLabel: 'STACK // WERKZEUGKASTEN', stackTitle: 'Tech-Werkzeugkasten',
     offlineLabel: 'OFFLINE-MODUS // BALANCE', offlineTitle: 'Wenn der Laptop zuklappt',
     dogTitle: 'Natur & Hund', dogBody: 'Lange Wald- und Trail-Runden am Niederrhein gemeinsam mit Taro.',
@@ -111,18 +114,21 @@ const copy = {
     contactChannel: 'KONTAKTKANAL', directContact: 'Direkter Kontakt', location: 'STANDORT',
     privacyTitle: 'Datenschutzerklärung →',
     privacyDescription: 'Informationen zur Datenverarbeitung auf dieser Website und in unseren Apps.',
-    privacyPlaceholder: 'Die Datenschutzhinweise für diese Website müssen vor der Veröffentlichung ergänzt werden.',
-    privacyBadge: 'KEINE TRACKING-COOKIES · DSGVO-KONFORM',
+    privacyBadge: 'KEINE TRACKING-COOKIES · DATENSCHUTZ',
     privacyEyebrow: '00 // DATENSCHUTZ · PRIVACY',
     privacySubtitle: 'Transparenter Überblick darüber, welche Daten beim Besuch von claudisdeveloper.com verarbeitet werden – und warum wir bewusst auf Analyse-Tracker verzichten.',
     tocTitle: 'INHALTSVERZEICHNIS',
     privacyP1Title: 'Verantwortliche Stelle',
     privacyP1Body: "Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist Christian Smierzchalski, Claudi's Developer, Graudenzer Ring 25a, 47279 Duisburg, Deutschland. Anfragen zum Datenschutz richten Sie bitte jederzeit an info@claudisdeveloper.com.",
     privacyP2Title: 'Bereitstellung der Website',
-    privacyP2P1: 'Beim Aufruf dieser Website erhebt der Hosting-Anbieter aus technischen Gründen automatisch Server-Logfiles (IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp, Betriebssystem). Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur Sicherstellung eines stabilen und sicheren Betriebs.',
+    privacyP2P1: 'Diese Website wird über Firebase Hosting, einen Dienst von Google, bereitgestellt. Beim Aufruf werden Anfragen einschließlich Ihrer IP-Adresse und technischer Anfragedaten an Google übermittelt. Google zufolge verwendet Firebase Hosting IP-Adressen zur Missbrauchserkennung und Auswertung der Nutzung und speichert IP-Daten für einige Monate. Das Hosting dient unserem berechtigten Interesse an der Bereitstellung und Absicherung der Website gemäß Art. 6 Abs. 1 lit. f DSGVO.',
     privacyP2P2: 'Diese Website setzt keine Marketing-, Tracking- oder Analyse-Cookies ein und bindet keine Werbenetzwerke ein.',
+    privacyFontsTitle: 'Google Fonts & Icons',
+    privacyFontsBody: 'Diese Website lädt Schriftarten und Material-Symbols-Icons über Google Fonts. Ihr Browser stellt hierfür eine Verbindung zu Google-Servern her und übermittelt dabei Ihre IP-Adresse und technische Anfragedaten. Google kann Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. Weitere Informationen finden Sie in der Datenschutzerklärung von Google.',
+    privacyGoogleLink: 'Datenschutzerklärung von Google',
+    privacyFirebaseLink: 'Datenschutzinformationen zu Firebase',
     privacyP3Title: 'Kontaktaufnahme per E-Mail',
-    privacyP3Body: 'Wenn Sie uns per E-Mail kontaktieren, werden Ihre angegebenen Daten (E-Mail-Adresse, Name und Nachrichteninhalt) ausschließlich zur Bearbeitung Ihrer Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und nicht an Dritte weitergegeben.',
+    privacyP3Body: 'Wenn Sie uns per E-Mail kontaktieren, werden Ihre angegebenen Daten (E-Mail-Adresse, Name und Nachrichteninhalt) zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). An der Zustellung und Verarbeitung beteiligte E-Mail-Dienstleister können diese Daten ebenfalls verarbeiten.',
     privacyP4Title: "Mobile Apps (DILI & Claudi's Recipes)",
     privacyP4Body: 'Für unsere veröffentlichten Apps gelten jeweils eigene, auf das jeweilige Produkt zugeschnittene Datenschutzerklärungen unter dili.info bzw. claudisrecipes.com. Dort finden Sie Details zu Cloud-Sync, Authentifizierung und lokalen Gerätespeichern.',
     privacyP5Title: 'Ihre Rechte nach der DSGVO',
@@ -419,9 +425,10 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
                   <span>{text.tocTitle}</span>
                   <a href="#p1">01 // {language === 'de' ? 'Verantwortlicher' : 'Controller'}</a>
                   <a href="#p2">02 // {language === 'de' ? 'Hosting & Server-Logs' : 'Hosting & Server Logs'}</a>
-                  <a href="#p3">03 // {language === 'de' ? 'Kontaktaufnahme per E-Mail' : 'Email Contact'}</a>
-                  <a href="#p4">04 // {language === 'de' ? 'Mobile Apps & eigene Domains' : 'Mobile Apps & Domains'}</a>
-                  <a href="#p5">05 // {language === 'de' ? 'Ihre Rechte (DSGVO)' : 'Your Rights (GDPR)'}</a>
+                  <a href="#p6">03 // Google Fonts &amp; Icons</a>
+                  <a href="#p3">04 // {language === 'de' ? 'Kontaktaufnahme per E-Mail' : 'Email Contact'}</a>
+                  <a href="#p4">05 // {language === 'de' ? 'Mobile Apps & eigene Domains' : 'Mobile Apps & Domains'}</a>
+                  <a href="#p5">06 // {language === 'de' ? 'Ihre Rechte (DSGVO)' : 'Your Rights (GDPR)'}</a>
                 </nav>
                 <a className="privacy-card imprint-route reveal" href={pagePath('impressum', language)} target="_blank" rel="noopener noreferrer">
                   <small>RECHTLICHES // IMPRINT</small>
@@ -436,18 +443,22 @@ export default function App({ initialLanguage = 'de', page = 'home' }) {
                 </article>
                 <article id="p2" className="privacy-card-section reveal">
                   <header><small>02 // HOSTING &amp; SERVER-LOGS</small><h2>{text.privacyP2Title}</h2></header>
-                  <div><p>{text.privacyP2P1}</p><p>{text.privacyP2P2}</p></div>
+                  <div><p>{text.privacyP2P1}</p><p>{text.privacyP2P2}</p><p><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">{text.privacyFirebaseLink}</a></p></div>
+                </article>
+                <article id="p6" className="privacy-card-section reveal">
+                  <header><small>03 // GOOGLE FONTS</small><h2>{text.privacyFontsTitle}</h2></header>
+                  <div><p>{text.privacyFontsBody}</p><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">{text.privacyGoogleLink}</a></p></div>
                 </article>
                 <article id="p3" className="privacy-card-section reveal">
-                  <header><small>03 // {language === 'de' ? 'KOMMUNIKATION' : 'COMMUNICATION'}</small><h2>{text.privacyP3Title}</h2></header>
+                  <header><small>04 // {language === 'de' ? 'KOMMUNIKATION' : 'COMMUNICATION'}</small><h2>{text.privacyP3Title}</h2></header>
                   <p>{text.privacyP3Body}</p>
                 </article>
                 <article id="p4" className="privacy-card-section reveal">
-                  <header><small>04 // {language === 'de' ? 'PRODUKTE' : 'PRODUCTS'}</small><h2>{text.privacyP4Title}</h2></header>
+                  <header><small>05 // {language === 'de' ? 'PRODUKTE' : 'PRODUCTS'}</small><h2>{text.privacyP4Title}</h2></header>
                   <p>{text.privacyP4Body}</p>
                 </article>
                 <article id="p5" className="privacy-card-section reveal">
-                  <header><small>05 // {language === 'de' ? 'BETROFFENENRECHTE' : 'YOUR RIGHTS'}</small><h2>{text.privacyP5Title}</h2></header>
+                  <header><small>06 // {language === 'de' ? 'BETROFFENENRECHTE' : 'YOUR RIGHTS'}</small><h2>{text.privacyP5Title}</h2></header>
                   <ul>{text.privacyRights.map(right => <li key={right}>{right}</li>)}</ul>
                 </article>
               </div>

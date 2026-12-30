@@ -121,7 +121,12 @@ test('privacy pages use the privacy layout and contain the policy sections', asy
     assert.match(html, /<aside class="privacy-toc">/)
     assert.match(html, /KEINE TRACKING-COOKIES|NO TRACKING COOKIES/)
     assert.match(html, new RegExp(`<h1[^>]*>${heading}</h1>`))
-    for (const id of ['p1', 'p2', 'p3', 'p4', 'p5']) assert.match(html, new RegExp(`id="${id}"`))
+    for (const id of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']) assert.match(html, new RegExp(`id="${id}"`))
+    assert.match(html, /Firebase Hosting/)
+    assert.match(html, /Google Fonts/)
+    assert.match(html, /https:\/\/firebase\.google\.com\/support\/privacy/)
+    assert.match(html, /https:\/\/policies\.google\.com\/privacy/)
+    assert.doesNotMatch(html, /DSGVO-KONFORM|GDPR COMPLIANT/)
   }
 })
 
@@ -141,7 +146,7 @@ test('home and legal content include reveal markers', async () => {
 
 test('maker section describes the real studio origin and family in both languages', async () => {
   for (const [file, heading, phrases] of [
-    ['dist/index.html', 'Hinter dem Code', ['meine Frau Claudia', 'Taro', 'klassische Schönheit und moderner Komfort', 'Zeit mit meiner Familie']],
+    ['dist/index.html', 'Hinter dem Code', ['meine Frau Claudia', 'Taro', 'klassische Schönheit und modernen Komfort', 'Zeit mit meiner Familie']],
     ['dist/en/index.html', 'Behind the Code', ['for my wife, Claudia', 'Taro', 'classical beauty and modern convenience', 'Time with my family']],
   ]) {
     const html = await readFile(file, 'utf8')
