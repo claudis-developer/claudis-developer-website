@@ -42,8 +42,8 @@ test('production pages contain localized content and valid structured data', asy
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
     assert.equal(data['@context'], 'https://schema.org')
     assert.equal(data['@graph'].filter(item => item['@type'] === 'SoftwareApplication').length, 2)
-    assert.match(html, /<link rel="icon" type="image\/png" sizes="256x256" href="\/favicon\.png"/)
-    assert.match(html, /<link rel="icon" type="image\/x-icon" href="\/favicon\.ico"/)
+    assert.match(html, /<link rel="icon" type="image\/png" sizes="256x256" href="\/favicon\.png\?v=2"/)
+    assert.match(html, /<link rel="icon" type="image\/x-icon" href="\/favicon\.ico\?v=2"/)
     assert.match(html, /<img class="brand-logo" src="\/logo\.png"/)
     assert.match(html, /<img class="brand-logo footer-logo" src="\/logo\.png"/)
     if (file === 'dist/index.html' || file === 'dist/en/index.html') {
