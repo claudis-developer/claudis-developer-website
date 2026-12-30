@@ -23,7 +23,7 @@ function head(language, page) {
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:image" content="${origin}/social-card.png" />`,
     ...(page === 'datenschutz' ? ['<meta name="robots" content="noindex,follow" />'] : []),
-    `<script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>`,
+    `<script type="application/ld+json">${JSON.stringify(structuredData(language, page)).replaceAll('<', '\\u003c')}</script>`,
   ].join('\n    ')
 }
 

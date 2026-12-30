@@ -171,9 +171,9 @@ function PaperEdge({ bottom = false }) {
 function SectionHeading({ index, meta, title, subtitle }) {
   return (
     <header className="section-heading reveal">
-      <div className="section-heading-meta"><h2>{index}</h2><span>{meta}</span></div>
+      <div className="section-heading-meta"><span className="section-heading-index">{index}</span><span>{meta}</span></div>
       <Divider />
-      <div className="section-heading-copy"><h2 className="sr-only">{title}</h2><p>{subtitle}</p></div>
+      <div className="section-heading-copy"><h2>{title}</h2><p>{subtitle}</p></div>
     </header>
   )
 }

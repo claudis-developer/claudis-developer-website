@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { metadata, pagePath, routeFromPath } from '../src/site.js'
+import { metadata, pagePath, routeFromPath, structuredData } from '../src/site.js'
 
 test('language and legal routes resolve consistently', () => {
   for (const language of ['de', 'en']) {
@@ -11,6 +11,22 @@ test('language and legal routes resolve consistently', () => {
       assert.equal(metadata(language, page).tags['link[rel="canonical"]'], `https://claudisdeveloper.com${path}`)
     }
   }
+})
+
+test('SEO metadata and structured data are localized and page-specific', () => {
+  for (const language of ['de', 'en']) {
+    for (const page of ['home', 'impressum', 'datenschutz']) {
+      const seo = metadata(language, page)
+      const data = structuredData(language, page)
+      const webPage = data['@graph'].find(item => item['@type'] === 'WebPage')
+      assert.equal(webPage.url, `https://claudisdeveloper.com${pagePath(page, language)}`)
+      assert.equal(webPage.inLanguage, language)
+      assert.equal(webPage.description, seo.tags['meta[name="description"]'])
+      assert.ok(seo.tags['meta[name="description"]'].length > 50)
+    }
+  }
+  assert.notEqual(metadata('de', 'home').tags['meta[name="description"]'], metadata('de', 'impressum').tags['meta[name="description"]'])
+  assert.doesNotMatch(JSON.stringify(structuredData('en', 'home')), /Amazon Web Services/)
 })
 
 test('production pages contain localized content and valid structured data', async () => {
@@ -42,15 +58,35 @@ test('production pages contain localized content and valid structured data', asy
     const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
     assert.equal(data['@context'], 'https://schema.org')
     assert.equal(data['@graph'].filter(item => item['@type'] === 'SoftwareApplication').length, 2)
+    const webPage = data['@graph'].find(item => item['@type'] === 'WebPage')
+    assert.equal(webPage.url, `https://claudisdeveloper.com${file.replace(/^dist/, '').replace(/index\.html$/, '')}`)
+    assert.equal(webPage.inLanguage, language)
     assert.match(html, /<link rel="icon" type="image\/png" sizes="256x256" href="\/favicon\.png\?v=2"/)
     assert.match(html, /<link rel="icon" type="image\/x-icon" href="\/favicon\.ico\?v=2"/)
     assert.match(html, /<img class="brand-logo" src="\/logo\.png"/)
     assert.match(html, /<img class="brand-logo footer-logo" src="\/logo\.png"/)
     if (file === 'dist/index.html' || file === 'dist/en/index.html') {
       assert.match(html, /<img[^>]*src="\/logo\.png"/)
+      assert.match(html, /<h2>Published Apps|<h2>Veröffentlichte Apps/)
     }
     if (file.includes('datenschutz')) assert.match(html, /name="robots" content="noindex,follow"/)
   }
+})
+
+test('sitemap and AI crawler guidance only expose indexable localized pages', async () => {
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+  assert.doesNotMatch(sitemap, /datenschutz/i)
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 4)
+  assert.match(sitemap, /hreflang="de"/)
+  assert.match(sitemap, /hreflang="en"/)
+  const robots = await readFile('dist/robots.txt', 'utf8')
+  for (const crawler of ['OAI-SearchBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot']) {
+    assert.match(robots, new RegExp(`User-agent: ${crawler}[\\s\\S]*?Allow: \\/`))
+  }
+  const llms = await readFile('dist/llms.txt', 'utf8')
+  assert.match(llms, /DILI – Did I Like It\?/)
+  assert.match(llms, /Claudi's Recipes/)
+  assert.match(llms, /https:\/\/claudisdeveloper\.com\/en\//)
 })
 
 test('production logo and favicon assets are available', async () => {

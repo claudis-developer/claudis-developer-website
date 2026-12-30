@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://claudisdeveloper.com/</loc></url>
-  <url><loc>https://claudisdeveloper.com/en/</loc></url>
-  <url><loc>https://claudisdeveloper.com/impressum/</loc></url>
-  <url><loc>https://claudisdeveloper.com/en/impressum/</loc></url>
-  <url><loc>https://claudisdeveloper.com/datenschutz/</loc></url>
-  <url><loc>https://claudisdeveloper.com/en/datenschutz/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://claudisdeveloper.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudisdeveloper.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudisdeveloper.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://claudisdeveloper.com/" />
+  </url>
+  <url>
+    <loc>https://claudisdeveloper.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudisdeveloper.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudisdeveloper.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://claudisdeveloper.com/" />
+  </url>
+  <url>
+    <loc>https://claudisdeveloper.com/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudisdeveloper.com/impressum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudisdeveloper.com/en/impressum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://claudisdeveloper.com/impressum/" />
+  </url>
+  <url>
+    <loc>https://claudisdeveloper.com/en/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudisdeveloper.com/impressum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudisdeveloper.com/en/impressum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://claudisdeveloper.com/impressum/" />
+  </url>
 </urlset>

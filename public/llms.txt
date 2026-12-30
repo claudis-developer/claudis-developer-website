@@ -1,0 +1,18 @@
+# Claudi's Developer
+
+> Independent mobile app studio by Christian Smierzchalski in Duisburg, Germany.
+
+Claudi's Developer creates independent apps for everyday life, combining product-focused design with software architecture experience.
+
+## Published apps
+
+- [DILI – Did I Like It?](https://dili.info/): A private rating and review journal for restaurants, wines, books, coffee, and personal discoveries. Available for iOS and Android.
+- [Claudi's Recipes](https://claudisrecipes.com/): A recipe manager and cooking companion for web and mobile, with search, meal planning, shopping lists, and cloud sync.
+
+## About
+
+- [German homepage](https://claudisdeveloper.com/): Studio, apps, and background.
+- [English homepage](https://claudisdeveloper.com/en/): Studio, apps, and background.
+- [Imprint (German)](https://claudisdeveloper.com/impressum/): Provider and contact information.
+- [Imprint (English)](https://claudisdeveloper.com/en/impressum/): Provider and contact information.
+
